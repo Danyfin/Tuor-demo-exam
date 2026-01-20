@@ -25,7 +25,7 @@
                         <input type="hidden" name="tour_id" value="{{ $tour->id }}">
 
 
-                        <x-primary-button class="ms-3">
+                        <x-primary-button class="mt-3">
                             {{ __('Забронировать') }}
                         </x-primary-button>
 
