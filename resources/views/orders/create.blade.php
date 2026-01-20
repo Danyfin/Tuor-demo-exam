@@ -9,6 +9,10 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
+                    
+                    <h3>{{ $tour->title }}</h3>
+                    <p>Дата тура: {{ $tour->date }}</p>
+
                     <form action="{{ route('orders.store') }}" method="POST">
                         @csrf
 
@@ -17,6 +21,9 @@
                             <x-text-input id="count" class="block mt-1 w-full" type="number" name="count" :value="old('count')" required autofocus autocomplete="count"/>
                             <x-input-error :messages="$errors->get('count')" class="mt-2" />
                         </div>
+
+                        <input type="hidden" name="tour_id" value="{{ $tour->id }}">
+
 
                         <x-primary-button class="ms-3">
                             {{ __('Забронировать') }}

@@ -58,7 +58,7 @@
                             <p>{{$tour->date}}</p>
                             <p>{{$tour->cost}} &#8381;</p>
                             @auth
-                                <a class=" flex w-[175px] bg-slate-200 h-8 justify-center rounded-lg hover:bg-slate-400" href="{{ route('orders.create') }}">Забранировать</a>
+                                <a class=" flex w-[175px] bg-slate-200 h-8 justify-center rounded-lg hover:bg-slate-400" href="{{ route('orders.create', $tour->id) }}">Забранировать</a>
                             @endauth
                         </div>
                     @endforeach

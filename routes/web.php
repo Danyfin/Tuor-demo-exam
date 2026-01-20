@@ -12,7 +12,7 @@ Route::get('/dashboard', [OrderController::class, 'index']
 
 Route::middleware('auth')->group(function () {
 
-    Route::get('/orders/create', [OrderController::class, 'create'])->name('orders.create');
+    Route::get('/orders/{tour}/create', [OrderController::class, 'create'])->name('orders.create');
     Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
 
 
