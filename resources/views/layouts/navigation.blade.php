@@ -15,9 +15,16 @@
                     <x-nav-link :href="route('welcome')" :active="request()->routeIs('dashboard')">
                         {{ __('Главная') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+
+                @if (auth()->user()->isAdmin())
+                    <x-responsive-nav-link :href="route('admin.index')" :active="request()->routeIs('dashboard')">
+                        {{ __(key: 'Панель администратора') }}
+                    </x-responsive-nav-link>
+                @else
+                    <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Личный кабинет') }}
-                    </x-nav-link>
+                    </x-responsive-nav-link>
+                @endif
                 </div>
             </div>
 
@@ -70,9 +77,15 @@
                 {{ __('Главная') }}
             </x-responsive-nav-link>
 
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                {{ __('Личный кабинет') }}
-            </x-responsive-nav-link>
+            @if (auth()->user()->isAdmin())
+                <x-responsive-nav-link :href="route('admin.index')" :active="request()->routeIs('dashboard')">
+                    {{ __(key: 'Панель администратора') }}
+                </x-responsive-nav-link>
+            @else
+                <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                    {{ __('Личный кабинет') }}
+                </x-responsive-nav-link>
+            @endif
         </div>
 
         <!-- Responsive Settings Options -->

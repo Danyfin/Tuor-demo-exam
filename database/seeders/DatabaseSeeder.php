@@ -6,6 +6,8 @@ use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+
 
 class DatabaseSeeder extends Seeder
 {
@@ -14,8 +16,10 @@ class DatabaseSeeder extends Seeder
     /**
      * Seed the application's database.
      */
+    
     public function run(): void
     {
+        /*
         DB::table('tours')->insert(
             [
                 'image' => "resources/images/tour3.jpg",
@@ -33,5 +37,18 @@ class DatabaseSeeder extends Seeder
                 'cost' => "650"
             ]
         );
+        */
+
+        User::insert([
+            'name' => 'admin',
+            'middlename' => 'admin',
+            'lastname' => 'admin',
+            'login' => 'admin',
+            'tel' => '09876543213456',
+            'email' => "admin@mail.com",
+            'password' => Hash::make('administrator'),
+            'role' => 'admin',
+
+        ]);
     }
 }
